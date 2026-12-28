@@ -1,0 +1,44 @@
+package wasmbook:log-processor@0.1.0;
+
+interface types {
+    enum log-level {
+        debug,
+        info,
+        warn,
+        error,
+    }
+
+    record attribute {
+        key: string,
+        value: string,
+    }
+
+    record log-entry {
+        timestamp: u64,
+        level: log-level,
+        source: string,
+        message: string,
+        attributes: list<attribute>,
+    }
+
+    variant process-result {
+        keep(log-entry),
+        drop,
+        rejected(string),
+    }
+}
+
+interface host-api {
+    use types.{log-level};
+    log: func(level: log-level, msg: string);
+}
+
+interface processor {
+    use types.{log-entry, process-result};
+    process: func(entry: log-entry) -> process-result;
+}
+
+world plugin {
+    import host-api;
+    export processor;
+}

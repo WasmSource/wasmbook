@@ -1,0 +1,46 @@
+// wit/plugin.wit - 与第 8 章 8.3.1 节一致的日志处理插件 WIT 契约定义
+package wasmbook:log-processor@0.1.0;
+
+interface types {
+    record attribute {
+        key: string,
+        value: string,
+    }
+
+    enum level {
+        trace,
+        debug,
+        info,
+        warn,
+        error,
+    }
+
+    record log-entry {
+        timestamp-ms: u64,
+        level: level,
+        message: string,
+        attributes: list<attribute>,
+    }
+
+    variant process-result {
+        keep(log-entry),
+        drop,
+        error(string),
+    }
+}
+
+interface host-api {
+    use types.{level};
+    log: func(level: level, message: string);
+}
+
+interface processor {
+    use types.{log-entry, process-result};
+    process: func(entry: log-entry) -> process-result;
+    init: func(config-json: string) -> result<_, string>;
+}
+
+world plugin {
+    import host-api;
+    export processor;
+}

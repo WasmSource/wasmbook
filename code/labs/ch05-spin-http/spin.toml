@@ -1,0 +1,17 @@
+spin_manifest_version = 2
+
+[application]
+name = "wasm-http-func"
+version = "0.1.0"
+description = "Chapter 5 Wasm Serverless HTTP Function (Fermyon Spin)"
+
+[[trigger.http]]
+route = "/..."
+component = "wasm-http-func"
+
+[component.wasm-http-func]
+source = "target/wasm32-wasip1/release/wasm_http_func.wasm"
+allowed_outbound_hosts = []
+
+[component.wasm-http-func.build]
+command = "cargo build --target wasm32-wasip1 --release"

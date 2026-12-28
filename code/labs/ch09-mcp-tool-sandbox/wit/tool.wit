@@ -1,0 +1,16 @@
+package wasmbook:agent-tools@0.1.0;
+
+interface http-capability {
+    /// 宿主受控出站 GET：强制校验域名白名单与私网 SSRF 拦截
+    fetch-text: func(url: string) -> result<string, string>;
+}
+
+interface tool {
+    /// 供 MCP / Agent 调用的受限网页摘要提取工具
+    summarize-endpoint: func(url: string) -> result<string, string>;
+}
+
+world mcp-tool {
+    import http-capability;
+    export tool;
+}

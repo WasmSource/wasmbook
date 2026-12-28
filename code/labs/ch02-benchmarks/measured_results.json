@@ -1,0 +1,69 @@
+{
+  "environment": {
+    "arch": "x86_64",
+    "cpu_models": [
+      "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz"
+    ],
+    "cpu_count": 4,
+    "pinned_performance_cpus": "none (homogeneous)",
+    "os_pretty_name": "Kylin V10 SP1",
+    "kernel": "6.6.0-39-generic",
+    "kernel_page_size_bytes": 4096,
+    "ram_total_mib": 15411.0,
+    "workspace_fs_type": "ext4",
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "wasmtime": "wasmtime 27.0.0 (8eefa236f 2024-11-20)",
+    "rounds": 30
+  },
+  "artifact_sizes_bytes": {
+    "fib_native": 3878616,
+    "fib_wasm": 1777710,
+    "fib_wasm_sha256": "81af6e6886bbb7adcc7a12e8ced0b445792ad4f39e5ad6eab221a01e06f1ed3a",
+    "fib_cwasm": 248856
+  },
+  "cold_start": {
+    "native_elf_cli": {
+      "p50_ms": 5.63,
+      "p95_ms": 7.08,
+      "min_ms": 4.3,
+      "max_ms": 7.35
+    },
+    "wasmtime_jit_cli": {
+      "p50_ms": 15.51,
+      "p95_ms": 19.53,
+      "min_ms": 13.53,
+      "max_ms": 19.6
+    },
+    "wasmtime_aot_cli": {
+      "p50_ms": 11.96,
+      "p95_ms": 14.83,
+      "min_ms": 10.14,
+      "max_ms": 18.06
+    },
+    "docker_alpine_warm_image": {
+      "p50_ms": 808.82,
+      "p95_ms": 965.32,
+      "min_ms": 688.31,
+      "max_ms": 1130.53
+    }
+  },
+  "throughput_200m_rounds": {
+    "native": {
+      "checksum": 13678728831172374485,
+      "elapsed_ms": 377.055
+    },
+    "wasmtime_aot": {
+      "checksum": 13678728831172374485,
+      "elapsed_ms": 361.902
+    }
+  },
+  "in_process_aot_and_memory": {
+    "initial_linear_memory_pages": 17,
+    "initial_linear_memory_kib": 1088,
+    "instantiate_p50_us": 10.4,
+    "instantiate_p95_us": 15.5,
+    "host_vmrss_kib_1_instance": 14600,
+    "host_vmrss_kib_100_instances": 15240,
+    "marginal_kib_per_instance": 6.5
+  }
+}

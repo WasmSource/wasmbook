@@ -1,0 +1,37 @@
+apiVersion: node.k8s.io/v1
+kind: RuntimeClass
+metadata:
+  name: wasmtime
+handler: wasmtime
+scheduling:
+  nodeSelector:
+    wasm.runtime/wasmtime: "true"
+overhead:
+  podFixed:
+    memory: "16Mi"
+    cpu: "10m"
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ch07-wasm-batch-verify
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      runtimeClassName: wasmtime
+      containers:
+      - name: worker
+        image: registry.internal.example/workloads/ch07-wasm-app:0.1.0
+        env:
+        - name: TASK_ID
+          value: "prod-check-01"
+        - name: TASK_INPUT
+          value: "15,25,60"
+        resources:
+          requests:
+            memory: "16Mi"
+            cpu: "10m"
+          limits:
+            memory: "32Mi"
+            cpu: "100m"

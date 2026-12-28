@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+
+members = [
+    "ch05-serverless-demo",
+    "ch06-envoy-plugin",
+    "ch07-k8s-wasm-app",
+    "ch08-plugin-example",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"

@@ -1,0 +1,59 @@
+{
+  "arch": "x86_64",
+  "cpu_model": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+  "os_pretty_name": "Kylin V10 SP1",
+  "kernel": "6.6.0-39-generic",
+  "kernel_page_size_bytes": 4096,
+  "wasm_artifact": "portable_workload.wasm",
+  "wasm_size_bytes": 48139,
+  "wasm_sha256": "52f66a47dd225e4e81dfd6dc4ec955a205318955137dcd823556dda7c27d0292",
+  "runtimes": [
+    {
+      "runtime": "wasmtime",
+      "available": true,
+      "version": "wasmtime 27.0.0 (8eefa236f 2024-11-20)",
+      "status": "PASS",
+      "median_ms": 24.57,
+      "stdout_json": {
+        "workload": "wasmbook-3isa-v1",
+        "fnv1a64": "0xb2de3111c226e104",
+        "fib30": 832040,
+        "ieee754_bits": "0x4058ffae44e6388a",
+        "status": "ok"
+      }
+    },
+    {
+      "runtime": "wasmedge",
+      "available": true,
+      "version": "wasmedge version 0.13.5",
+      "status": "PASS",
+      "median_ms": 717.25,
+      "stdout_json": {
+        "workload": "wasmbook-3isa-v1",
+        "fnv1a64": "0xb2de3111c226e104",
+        "fib30": 832040,
+        "ieee754_bits": "0x4058ffae44e6388a",
+        "status": "ok"
+      }
+    },
+    {
+      "runtime": "wamr_iwasm",
+      "available": false,
+      "note": "iwasm not installed"
+    },
+    {
+      "runtime": "nodejs_v8_wasi",
+      "available": true,
+      "version": "v22.23.5",
+      "status": "PASS",
+      "median_ms": 75.66,
+      "stdout_json": {
+        "workload": "wasmbook-3isa-v1",
+        "fnv1a64": "0xb2de3111c226e104",
+        "fib30": 832040,
+        "ieee754_bits": "0x4058ffae44e6388a",
+        "status": "ok"
+      }
+    }
+  ]
+}

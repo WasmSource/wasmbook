@@ -1,0 +1,15 @@
+[package]
+name = "log-processor-plugin"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wit-bindgen = "0.36"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "none"   # 保留轻量 name 自定义段以支持线上 WasmBacktrace 与 perf jitdump 符号解析
